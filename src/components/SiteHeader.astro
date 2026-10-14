@@ -21,8 +21,7 @@ const rednoteHref =
 
 // Derived from the same YEAR_BUCKETS the /work/[bucket] pages use, so this
 // dropdown can never drift out of sync with the actual routes again.
-const workYears = YEAR_BUCKETS.map((bucket, i) => ({
-  cls: `y${i}`,
+const workYears = YEAR_BUCKETS.map((bucket) => ({
   label: bucket.label,
   href: `/work/${bucket.slug}`,
 }));
@@ -30,8 +29,8 @@ const workYears = YEAR_BUCKETS.map((bucket, i) => ({
 // "Furry Forces" is hand-built (its own layout) and always listed first;
 // any other series in the CSV gets a generic page automatically.
 const seriesItems = [
-  { cls: 'y1', label: 'Furry Forces', href: '/series/furry-forces' },
-  ...genericSeries.map((s, i) => ({ cls: `y${((i + 2) % 6)}`, label: s.label, href: `/series/${s.slug}` })),
+  { label: 'Furry Forces', href: '/series/furry-forces' },
+  ...genericSeries.map((s) => ({ label: s.label, href: `/series/${s.slug}` })),
 ];
 ---
 
@@ -43,7 +42,7 @@ const seriesItems = [
       <a class="nav-link" href={workYears[0].href} aria-current={current === 'work' ? 'page' : undefined}>Work</a>
       <div class="menu">
         {workYears.map((y) => (
-          <a class={y.cls} href={y.href}>{y.label}</a>
+          <a href={y.href}>{y.label}</a>
         ))}
       </div>
     </div>
@@ -51,7 +50,7 @@ const seriesItems = [
       <a class="nav-link" href={seriesItems[0].href} aria-current={current === 'series' ? 'page' : undefined}>Series</a>
       <div class="menu">
         {seriesItems.map((s) => (
-          <a class={s.cls} href={s.href}>{s.label}</a>
+          <a href={s.href}>{s.label}</a>
         ))}
       </div>
     </div>
@@ -93,13 +92,13 @@ const seriesItems = [
   <button class="mobile-row" type="button" data-section="work">Work <span class="plus">+</span></button>
   <div class="mobile-sub" data-sub="work" data-open="false">
     {workYears.map((y) => (
-      <a class={y.cls} href={y.href}>{y.label}</a>
+      <a href={y.href}>{y.label}</a>
     ))}
   </div>
   <button class="mobile-row" type="button" data-section="series">Series <span class="plus">+</span></button>
   <div class="mobile-sub" data-sub="series" data-open="false">
     {seriesItems.map((s) => (
-      <a class={s.cls} href={s.href}>{s.label}</a>
+      <a href={s.href}>{s.label}</a>
     ))}
   </div>
   {studyMedia.length > 0 ? (
@@ -218,24 +217,6 @@ const seriesItems = [
   }
   .menu a:hover {
     color: var(--ink);
-  }
-  .y0 {
-    color: var(--year-0);
-  }
-  .y1 {
-    color: var(--year-1);
-  }
-  .y2 {
-    color: var(--year-2);
-  }
-  .y3 {
-    color: var(--year-3);
-  }
-  .y4 {
-    color: var(--year-4);
-  }
-  .y5 {
-    color: var(--year-5);
   }
 
   /* ---------- socials ---------- */
